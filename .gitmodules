@@ -28,3 +28,9 @@
 [submodule "v2.2.2/casper-sidecar"]
 	path = v2.2.2/casper-sidecar
 	url = https://github.com/casper-network/casper-sidecar
+[submodule "v2.2.4/casper-node"]
+	path = v2.2.4/casper-node
+	url = https://github.com/casper-network/casper-node
+[submodule "v2.2.4/casper-sidecar"]
+	path = v2.2.4/casper-sidecar
+	url = https://github.com/casper-network/casper-sidecar

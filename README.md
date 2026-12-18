@@ -9,7 +9,7 @@ Reproducibility note: builds are driven by pinned source and versioned patches i
 script, but exact bit-for-bit output can still depend on the host OS/toolchain.
 Use the GitHub Actions release workflow for the most consistent environment.
 
-Supported node tags: `v2.1.1`, `v2.1.2`, `v2.2.0`, `v2.2.1`, and `v2.2.2`.
+Supported node tags: `v2.1.1`, `v2.1.2`, `v2.2.0`, `v2.2.1`, `v2.2.2`, and `v2.2.4`.
 The `v2.2.x` directories share the sidecar `v2.1.0` pin
 (`c77d6891e29cee7270d19811ff3a88ee52981d44`).
 
@@ -28,8 +28,8 @@ build, initialize only the version being built:
 
 ```bash
 git submodule update --init --recursive --depth 1 -- \
-  v2.2.2/casper-node v2.2.2/casper-sidecar
-./build.sh v2.2.2
+  v2.2.4/casper-node v2.2.4/casper-sidecar
+./build.sh v2.2.4
 ```
 
 The script accepts one or more versions. With no arguments, it builds every
@@ -69,18 +69,18 @@ their `casper-contract` dependency. These assets are intended for devnets;
 contracts importing `casper_print` require a node built with this feature, and
 should omit those calls when targeting nodes that do not expose it.
 
-Outputs (using `v2.2.2` as an example):
+Outputs (using `v2.2.4` as an example):
 
-- `assets/v2.2.2/bin/casper-node`
-- `assets/v2.2.2/bin/casper-sidecar`
-- `assets/v2.2.2/chainspec.toml`
-- `assets/v2.2.2/node-config.toml`
-- `assets/v2.2.2/sidecar-config.toml`
-- `assets/v2.2.2/patches/` (exact node patches, included in manifest file hashes)
-- `assets/casper-v2.2.2-<target>.tar.gz`
-- `assets/casper-v2.2.2-<target>.tar.gz.sha256`
-- `assets/casper-v2.2.2-<target>.tar.gz.sha512`
-- `assets/v2.2.2/manifest.json` (included in the tarball)
+- `assets/v2.2.4/bin/casper-node`
+- `assets/v2.2.4/bin/casper-sidecar`
+- `assets/v2.2.4/chainspec.toml`
+- `assets/v2.2.4/node-config.toml`
+- `assets/v2.2.4/sidecar-config.toml`
+- `assets/v2.2.4/patches/` (exact node patches, included in manifest file hashes)
+- `assets/casper-v2.2.4-<target>.tar.gz`
+- `assets/casper-v2.2.4-<target>.tar.gz.sha256`
+- `assets/casper-v2.2.4-<target>.tar.gz.sha512`
+- `assets/v2.2.4/manifest.json` (included in the tarball)
 
 ## Experimental contract print descriptor
 
@@ -94,7 +94,7 @@ alone does not transfer a descriptor. The interface is experimental.
 The patch adds a machine-readable capability query:
 
 ```bash
-./assets/v2.2.2/bin/casper-node --devnet-capabilities
+./assets/v2.2.4/bin/casper-node --devnet-capabilities
 # {"print_fd":true}
 ```
 
@@ -146,7 +146,7 @@ For a shell example using an already built node and an existing validator config
 
 ```bash
 CASPER_DEVNET_EXPERIMENTAL_PRINT_FD=3 \
-  ./assets/v2.2.2/bin/casper-node validator /path/to/config.toml \
+  ./assets/v2.2.4/bin/casper-node validator /path/to/config.toml \
   3>>contract-print.log
 ```
 
@@ -162,7 +162,7 @@ Run the focused checks without building a node:
 
 ```bash
 python3 scripts/check-node-patches.py          # all supported versions
-python3 scripts/check-node-patches.py v2.2.2   # one version
+python3 scripts/check-node-patches.py v2.2.4   # one version
 ```
 
 These checks apply patches to temporary source fixtures and compile only the
@@ -179,12 +179,12 @@ node build.
 
 ```bash
 # Linux
-sha256sum -c assets/casper-v2.2.2-<target>.tar.gz.sha256
-sha512sum -c assets/casper-v2.2.2-<target>.tar.gz.sha512
+sha256sum -c assets/casper-v2.2.4-<target>.tar.gz.sha256
+sha512sum -c assets/casper-v2.2.4-<target>.tar.gz.sha512
 
 # macOS
-shasum -a 256 -c assets/casper-v2.2.2-<target>.tar.gz.sha256
-shasum -a 512 -c assets/casper-v2.2.2-<target>.tar.gz.sha512
+shasum -a 256 -c assets/casper-v2.2.4-<target>.tar.gz.sha256
+shasum -a 512 -c assets/casper-v2.2.4-<target>.tar.gz.sha512
 ```
 
 ## GitHub Releases
